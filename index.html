@@ -282,7 +282,7 @@
     
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getFirestore, collection, getDocs, query, orderBy, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyBdv7KLbOSlQSlMFJkjcHXyH4fISUlQPeU",
@@ -410,19 +410,21 @@
             } catch (error) { console.error("Lỗi thông báo:", error); }
         }
 
-        // Tải dữ liệu Giày
-        async function fetchShoes() {
-            try {
+        // Lắng nghe dữ liệu Giày (Realtime - Không bao giờ bị kẹt cache)
+        function fetchShoes() {
+            const q = query(collection(db, "shoes"), orderBy("createdAt", "desc"));
+            
+            // onSnapshot tự động kích hoạt lại mỗi khi database có thay đổi
+            onSnapshot(q, (querySnapshot) => {
                 shoesData = [];
-                const q = query(collection(db, "shoes"), orderBy("createdAt", "desc"));
-                const querySnapshot = await getDocs(q);
-                querySnapshot.forEach((doc) => { shoesData.push({ id: doc.id, ...doc.data() }); });
+                querySnapshot.forEach((doc) => { 
+                    shoesData.push({ id: doc.id, ...doc.data() }); 
+                });
                 
                 document.getElementById('stat-product-count').innerText = shoesData.length;
                 renderCatalog();
-            } catch (error) { 
+            }, (error) => { 
                 console.error("Lỗi tải dữ liệu:", error);
-                // Giao diện Nút Tải Lại Trang khi mạng yếu (Thiết kế đẹp mắt)
                 loader.innerHTML = `
                     <div class="flex flex-col items-center justify-center gap-4 animate-fade-in py-10 w-full col-span-full">
                         <svg class="w-12 h-12 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
@@ -433,7 +435,7 @@
                         </button>
                     </div>
                 `;
-            }
+            });
         }
 
         // Khởi chạy khi load trang
