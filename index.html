@@ -69,9 +69,10 @@
             background-color: #FFFFFF;
             color: #3F3F46;
             border-radius: 12px;
-            padding: 8px 18px;
-            font-size: 14px;
+            padding: 8px 0;
+            font-size: 12px;
             font-weight: 500;
+            white-space: nowrap;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
             text-align: center;
             cursor: pointer;
@@ -119,8 +120,8 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col relative bg-[#FAFAFA]">
 
-    <!-- Thanh điều hướng nhỏ phía trên -->
-    <header class="w-full bg-white border-b border-[#E4E4E7] sticky top-0 z-40 px-4 py-3 flex justify-between items-center backdrop-blur-md bg-white/90 shadow-sm">
+    <!-- Thanh điều hướng phía trên (tự trôi khi cuộn xuống để tạo không gian tối đa xem giày trên mobile) -->
+    <header class="w-full bg-white border-b border-[#E4E4E7] relative z-40 px-4 py-3 flex justify-between items-center shadow-sm">
         <div class="flex items-center gap-2 cursor-pointer" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">
             <h1 class="text-lg md:text-xl font-bold tracking-wider uppercase text-zinc-900 flex items-center gap-1.5">
                 Tiệm Giày Cũ BD
@@ -250,73 +251,34 @@
         
         <!-- Lưới CSS Grid (Hàng ngang chuẩn E-commerce) -->
         <div id="catalog-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 md:gap-5 xl:gap-6 hidden min-h-[50vh]"></div>
-
-        <!-- Nút Xem thêm để tối ưu hiệu năng tải ảnh -->
-        <div id="load-more-wrapper" class="hidden mt-8 flex justify-center">
-            <button id="load-more-btn" type="button" class="px-6 py-2.5 bg-white text-zinc-900 font-semibold text-[13px] rounded-full border border-zinc-200 shadow-sm hover:bg-zinc-50 active:scale-[0.98] transition flex items-center gap-2">
-                <span>Xem thêm mẫu khác</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-            </button>
-        </div>
     </main>
 
     <!-- Nút Lên Đầu Trang Nổi -->
-    <button id="scroll-to-top" class="fixed bottom-32 right-3 sm:right-5 z-40 bg-white/95 backdrop-blur-md text-zinc-900 w-10 h-10 flex items-center justify-center rounded-full shadow-[0_6px_20px_rgba(0,0,0,0.1)] border border-zinc-200 hover:scale-105 active:scale-95 transition-all duration-300 opacity-0 translate-y-10 pointer-events-none" aria-label="Lên đầu trang">
+    <button id="scroll-to-top" class="fixed bottom-20 right-3 sm:right-5 z-40 bg-white/95 backdrop-blur-md text-zinc-900 w-10 h-10 flex items-center justify-center rounded-full shadow-[0_6px_20px_rgba(0,0,0,0.1)] border border-zinc-200 hover:scale-105 active:scale-95 transition-all duration-300 opacity-0 translate-y-10 pointer-events-none" aria-label="Lên đầu trang">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 15l7-7 7 7"></path></svg>
     </button>
 
     <!-- Thông báo nổi lớn nằm chính giữa màn hình (Toast) -->
     <div id="toast-banner" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[90] hidden bg-zinc-900/95 backdrop-blur-md text-white text-[15px] md:text-[16px] font-semibold px-6 py-4 rounded-2xl shadow-2xl border border-white/15 max-w-[90vw] w-max text-center transition-all"></div>
 
-    <!-- Thanh Giỏ Tư Vấn Nổi gọn ở góc dưới bên phải (Phong cách tối giản Instagram) -->
-    <div id="consult-bar" class="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-50 flex justify-end pointer-events-none">
-        <div class="pointer-events-auto w-full sm:w-[360px] max-w-[380px] bg-white/95 backdrop-blur-xl rounded-2xl p-2.5 shadow-[0_14px_38px_-10px_rgba(24,24,27,0.18)] border border-zinc-200/90 ring-1 ring-black/[0.03]">
-            <!-- Dòng tiêu đề tối giản -->
-            <div class="flex items-center justify-between px-1 mb-2 gap-2">
-                <div class="flex items-center gap-1.5 flex-shrink-0">
-                    <span class="w-1.5 h-1.5 rounded-full bg-zinc-900"></span>
-                    <span class="text-[11px] font-semibold text-zinc-900 tracking-wider uppercase">Giỏ tư vấn</span>
-                </div>
-                <span id="consult-bar-hint" class="text-[11px] text-zinc-400 truncate">Bấm dấu + trên ảnh để chọn</span>
+    <!-- Nút Giỏ Tư Vấn Nổi ở góc dưới bên phải (Bấm vào mở thẳng cửa sổ ảnh lớn) -->
+    <div id="consult-bar" class="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-50 flex flex-col items-end pointer-events-none max-w-[calc(100vw-24px)]">
+        <button id="consult-toggle-btn" type="button" class="pointer-events-auto flex items-center gap-2.5 bg-white/95 backdrop-blur-xl hover:bg-white active:scale-[0.97] transition-all rounded-full pl-2 pr-3.5 py-2 shadow-[0_10px_28px_-6px_rgba(24,24,27,0.22)] border border-zinc-200/90 ring-1 ring-black/[0.04]" aria-label="Mở giỏ tư vấn">
+            <div class="relative w-9 h-9 rounded-full bg-zinc-900 text-white flex items-center justify-center flex-shrink-0 overflow-visible">
+                <img id="consult-toggle-thumb" src="" alt="Giỏ tư vấn" class="w-full h-full object-cover rounded-full hidden">
+                <svg id="consult-toggle-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                <span id="consult-toggle-count" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-zinc-200 text-zinc-700 text-[10px] font-bold flex items-center justify-center ring-2 ring-white transition-all">0</span>
             </div>
-
-            <div class="flex items-center gap-2">
-                <!-- Ô giày trong giỏ tư vấn kèm huy hiệu số lượng -->
-                <button id="open-consult-modal-btn" type="button" class="relative flex items-center justify-center bg-zinc-100 hover:bg-zinc-200/80 active:scale-[0.96] transition rounded-xl p-1 flex-shrink-0 border border-zinc-200/80" title="Xem các mẫu đã chọn">
-                    <div class="relative w-9 h-9 rounded-lg overflow-hidden bg-white flex items-center justify-center flex-shrink-0">
-                        <img id="consult-bar-thumb" src="" alt="Giỏ tư vấn" class="w-full h-full object-cover hidden">
-                        <svg id="consult-bar-icon" class="w-4 h-4 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                    </div>
-                    <!-- Huy hiệu số lượng tối giản sang trọng -->
-                    <span id="consult-bar-count" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-zinc-300 text-zinc-700 text-[10px] font-bold flex items-center justify-center ring-2 ring-white transition-all">0</span>
-                </button>
-
-                <!-- Ô nhập số Zalo gửi tư vấn ngay kế bên -->
-                <form id="consult-bar-form" class="flex-1 flex items-center gap-1.5 min-w-0">
-                    <input
-                        id="consult-bar-phone"
-                        type="tel"
-                        inputmode="numeric"
-                        placeholder="Nhập số Zalo"
-                        required
-                        class="flex-1 min-w-0 bg-zinc-100/90 focus:bg-white border border-zinc-200/90 focus:border-zinc-900 text-zinc-900 placeholder:text-zinc-400 text-[13px] font-medium px-3 py-2.5 rounded-xl outline-none transition"
-                    >
-                    <button
-                        id="consult-bar-submit"
-                        type="submit"
-                        class="bg-zinc-900 hover:bg-zinc-800 active:scale-[0.97] text-white font-semibold text-[12.5px] px-3.5 py-2.5 rounded-xl transition whitespace-nowrap shadow-sm"
-                    >
-                        Gửi tư vấn
-                    </button>
-                </form>
+            <div class="text-left leading-tight">
+                <p class="text-[12px] font-bold text-zinc-900">Giỏ tư vấn</p>
+                <p id="consult-toggle-sub" class="text-[10.5px] text-zinc-500 font-medium">Nhấp vào đây</p>
             </div>
-            <p id="consult-bar-status" class="hidden text-[11.5px] font-medium text-center mt-2 px-1"></p>
-        </div>
+        </button>
     </div>
 
     <!-- Modal Danh Sách Giỏ Tư Vấn -->
     <div id="consult-modal" class="fixed inset-0 z-[70] hidden bg-black/75 backdrop-blur-md flex items-end md:items-center justify-center p-0 md:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden animate-fade-up flex flex-col max-h-[85vh]">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden animate-fade-up flex flex-col max-h-[90vh]">
             <div class="px-5 py-4 border-b border-zinc-100 flex items-center justify-between">
                 <div>
                     <h3 class="text-[16px] font-bold text-zinc-900">Giỏ tư vấn (<span id="consult-modal-count">0</span>)</h3>
@@ -468,28 +430,23 @@
         // ============================================================
         const SIZE_OPTIONS = [36, 37, 38, 39, 40, 41, 42, 43, 44, 45];
         const NEW_ARRIVAL_SIZES = SIZE_OPTIONS.filter(s => s <= 44).reverse(); // 44 -> 36 cho tab Mới về
-        const PAGE_SIZE = 20;
         const CART_STORAGE_KEY = "tgcbd_consult_cart_v1";
         const SEND_COOLDOWN_MS = 15000;
 
         let shoesData = [];
         let currentFilteredShoes = [];
         let currentFilter = 'new'; // Mặc định hiển thị tab Mới về
-        let visibleCount = PAGE_SIZE;
         let currentModalIndex = -1;
         let currentSelectedShoe = null;
         let lastTelegramSendAt = 0;
+        let toastTimer = null;
 
         // Tải giỏ tư vấn đã lưu từ localStorage
         let consultCart = [];
         try {
-            const saved = localStorage.getItem(CART_STORAGE_KEY);
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                if (Array.isArray(parsed)) consultCart = parsed;
-            }
+            const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+            if (Array.isArray(saved)) consultCart = saved;
         } catch (err) {
-            console.warn("Không thể đọc giỏ tư vấn đã lưu:", err);
             consultCart = [];
         }
 
@@ -499,23 +456,17 @@
         const loader = document.getElementById('loader');
         const catalogGrid = document.getElementById('catalog-grid');
         const tagsContainer = document.getElementById('tags-container');
-        const loadMoreWrapper = document.getElementById('load-more-wrapper');
-        const loadMoreBtn = document.getElementById('load-more-btn');
         const scrollTopBtn = document.getElementById('scroll-to-top');
         const toastBanner = document.getElementById('toast-banner');
 
-        // Header & Thanh Giỏ tư vấn nổi
+        // Header & Nút Giỏ tư vấn nổi ở góc dưới phải
         const headerCartBtn = document.getElementById('header-cart-btn');
         const headerCartCount = document.getElementById('header-cart-count');
-        const consultBarHint = document.getElementById('consult-bar-hint');
-        const openConsultModalBtn = document.getElementById('open-consult-modal-btn');
-        const consultBarThumb = document.getElementById('consult-bar-thumb');
-        const consultBarIcon = document.getElementById('consult-bar-icon');
-        const consultBarCount = document.getElementById('consult-bar-count');
-        const consultBarForm = document.getElementById('consult-bar-form');
-        const consultBarPhone = document.getElementById('consult-bar-phone');
-        const consultBarSubmit = document.getElementById('consult-bar-submit');
-        const consultBarStatus = document.getElementById('consult-bar-status');
+        const consultToggleBtn = document.getElementById('consult-toggle-btn');
+        const consultToggleThumb = document.getElementById('consult-toggle-thumb');
+        const consultToggleIcon = document.getElementById('consult-toggle-icon');
+        const consultToggleCount = document.getElementById('consult-toggle-count');
+        const consultToggleSub = document.getElementById('consult-toggle-sub');
 
         // Modal Danh sách Giỏ tư vấn
         const consultModal = document.getElementById('consult-modal');
@@ -543,135 +494,152 @@
         const zaloOrderStatus = document.getElementById('zalo-order-status');
 
         // ============================================================
-        // TIỆN ÍCH CHUNG
+        // CÁC HÀM TIỆN ÍCH DÙNG CHUNG
         // ============================================================
-        let toastTimeout = null;
-        function showToast(message, duration = 2800) {
-            toastBanner.textContent = message;
-            toastBanner.classList.remove('hidden');
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toastBanner.classList.add('hidden');
-            }, duration);
+        function getOptimizedImg(url, width = 800, quality = 85, square = false) {
+            if (!url) return '';
+            const sizePart = square ? `w-${width},h-${width}` : `w-${width}`;
+            if (url.includes('ik.imagekit.io')) {
+                const cleanUrl = url.split('?')[0];
+                return `${cleanUrl}?tr=${sizePart},fo-auto,f-webp,q-${quality}`;
+            }
+            if (!url.includes('?')) {
+                return `${url}?tr=${sizePart},fo-auto,f-webp,q-${quality}`;
+            }
+            return url;
+        }
+
+        function normalizePhone(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (digits.startsWith('84') && digits.length === 11) {
+                digits = '0' + digits.slice(2);
+            }
+            return digits;
+        }
+
+        function validateVietnamPhone(phone) {
+            return /^0\d{9}$/.test(phone);
         }
 
         function saveConsultCart() {
             try {
                 localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(consultCart));
             } catch (err) {
-                console.warn("Không thể lưu giỏ tư vấn:", err);
+                console.warn('Không lưu được giỏ tư vấn:', err);
             }
         }
 
-        function isInConsultCart(shoeId) {
-            return consultCart.some(item => item.id === shoeId);
+        function isInConsultCart(id) {
+            return consultCart.some(item => item.id === id);
         }
 
-        function getOptimizedImg(url, width = 600, quality = 80) {
-            if (!url) return '';
-            const separator = url.includes('?') ? '&' : '?';
-            return `${url}${separator}tr=w-${width},fo-auto,f-webp,q-${quality}`;
+        function showToast(message, duration = 3000) {
+            if (toastTimer) clearTimeout(toastTimer);
+            toastBanner.textContent = message;
+            toastBanner.classList.remove('hidden');
+            toastTimer = setTimeout(() => {
+                toastBanner.classList.add('hidden');
+            }, duration);
         }
 
-        function showStatusMessage(el, htmlOrText, type = 'error', darkBg = false, isHtml = false) {
-            el.classList.remove('hidden', 'text-red-500', 'text-red-300', 'text-emerald-600', 'text-emerald-300', 'text-zinc-500', 'text-zinc-300');
-            if (type === 'error') {
-                el.classList.add(darkBg ? 'text-red-300' : 'text-red-500');
-            } else if (type === 'success') {
-                el.classList.add(darkBg ? 'text-emerald-300' : 'text-emerald-600');
-            } else {
-                el.classList.add(darkBg ? 'text-zinc-300' : 'text-zinc-500');
+        function setStatusMessage(el, message, isError = false, isHtml = false) {
+            if (!el) return;
+            if (!message) {
+                el.classList.add('hidden');
+                el.textContent = '';
+                return;
             }
-            if (isHtml) {
-                el.innerHTML = htmlOrText;
-            } else {
-                el.textContent = htmlOrText;
-            }
+            const isDarkBg = el.id === 'zalo-order-status';
+            const colorClass = isError
+                ? (isDarkBg ? 'text-rose-300' : 'text-red-600')
+                : (isDarkBg ? 'text-emerald-300' : 'text-emerald-600');
+            el.className = `text-[12px] font-medium text-center ${isDarkBg ? 'mt-2' : ''} ${colorClass}`;
+            if (isHtml) el.innerHTML = message;
+            else el.textContent = message;
         }
 
-        // Nút cuộn lên đầu trang
+        // ============================================================
+        // NÚT CUỘN LÊN ĐẦU TRANG
+        // ============================================================
         window.addEventListener('scroll', () => {
             if (window.scrollY > 400) {
                 scrollTopBtn.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
             } else {
                 scrollTopBtn.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
             }
-        });
+        }, { passive: true });
 
         scrollTopBtn.addEventListener('click', () => {
             window.scrollTo({ top: 0, behavior: 'smooth' });
         });
 
         // ============================================================
-        // THANH LỌC SIZE (MỚI VỀ + 36 -> 45)
+        // LỌC SIZE (ĐÚNG 2 HÀNG, CÂN ĐỐI & CĂN GIỮA)
         // ============================================================
-        function initSizeTags() {
+        function createTagButton(label, filterValue) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.size = filterValue;
+            btn.textContent = label;
+            btn.className = `tag-btn w-[calc((100%-20px)/6)] sm:w-[calc((100%-30px)/6)] sm:text-[13px] flex items-center justify-center ${filterValue === currentFilter ? 'active' : ''}`;
+            return btn;
+        }
+
+        function renderTagButtons() {
             tagsContainer.innerHTML = '';
 
-            // Hàng 1: Mới về + 36 -> 40 (6 nút) | Hàng 2: 41 -> 45 (5 nút) đều căn giữa
-            const row1Sizes = ['new', 36, 37, 38, 39, 40];
-            const row2Sizes = [41, 42, 43, 44, 45];
-
-            const createTagBtn = (val) => {
-                const isNew = val === 'new';
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                const isActive = val.toString() === currentFilter;
-                btn.className = `tag-btn w-[calc((100%-30px)/6)] min-w-[54px] max-w-[70px] px-0 py-2 flex items-center justify-center whitespace-nowrap ${isNew ? 'text-[11.5px] sm:text-[12.5px]' : 'text-[13px] sm:text-[13.5px]'} ${isActive ? 'active' : ''}`;
-                btn.innerText = isNew ? 'Mới về' : val;
-                btn.dataset.size = val;
-                return btn;
-            };
-
+            // Hàng 1: Mới về + 36 -> 40 (6 nút)
             const row1 = document.createElement('div');
-            row1.className = 'w-full flex justify-center gap-1.5';
-            row1Sizes.forEach(val => row1.appendChild(createTagBtn(val)));
+            row1.className = 'flex justify-center gap-1 sm:gap-1.5 w-full';
+            row1.appendChild(createTagButton('Mới về', 'new'));
+            [36, 37, 38, 39, 40].forEach(s => row1.appendChild(createTagButton(String(s), String(s))));
 
+            // Hàng 2: 41 -> 45 (5 nút, căn chính giữa)
             const row2 = document.createElement('div');
-            row2.className = 'w-full flex justify-center gap-1.5';
-            row2Sizes.forEach(val => row2.appendChild(createTagBtn(val)));
+            row2.className = 'flex justify-center gap-1 sm:gap-1.5 w-full';
+            [41, 42, 43, 44, 45].forEach(s => row2.appendChild(createTagButton(String(s), String(s))));
 
             tagsContainer.appendChild(row1);
             tagsContainer.appendChild(row2);
         }
 
+        function updateActiveTagButtons() {
+            tagsContainer.querySelectorAll('.tag-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.size === currentFilter);
+            });
+        }
+
         tagsContainer.addEventListener('click', (e) => {
-            const btn = e.target.closest('button.tag-btn');
+            const btn = e.target.closest('.tag-btn');
             if (!btn) return;
             currentFilter = btn.dataset.size;
-            visibleCount = PAGE_SIZE;
-
-            document.querySelectorAll('#tags-container .tag-btn').forEach(item => {
-                item.classList.toggle('active', item.dataset.size === currentFilter);
-            });
+            updateActiveTagButtons();
             renderCatalog();
         });
 
         // ============================================================
-        // LỌC & HIỂN THỊ DANH SÁCH SẢN PHẨM
+        // HIỂN THỊ DANH SÁCH SẢN PHẨM (100% ẢNH THEO SIZE, KHÔNG XEM THÊM)
         // ============================================================
-        /**
-         * Lọc danh sách giày theo tab "Mới về" (5 đôi mới nhất mỗi size từ 44 -> 36) hoặc theo Size cụ thể
-         */
         function getFilteredShoes() {
             if (currentFilter === 'new') {
-                const picked = [];
-                const seenIds = new Set();
+                const seen = new Set();
+                const result = [];
+                // Lấy 5 đôi mới nhất mỗi size từ 44 xuống 36
                 NEW_ARRIVAL_SIZES.forEach(size => {
-                    let countForSize = 0;
+                    let count = 0;
                     for (const shoe of shoesData) {
-                        if (countForSize >= 5) break;
-                        if (shoe.sizes && shoe.sizes.includes(size) && !seenIds.has(shoe.id)) {
-                            picked.push(shoe);
-                            seenIds.add(shoe.id);
-                            countForSize++;
+                        if (count >= 5) break;
+                        if (Array.isArray(shoe.sizes) && shoe.sizes.includes(size) && !seen.has(shoe.id)) {
+                            seen.add(shoe.id);
+                            result.push(shoe);
+                            count++;
                         }
                     }
                 });
-                return picked;
+                return result;
             }
-            const parsedFilter = parseInt(currentFilter, 10);
-            return shoesData.filter(shoe => shoe.sizes && shoe.sizes.includes(parsedFilter));
+            const parsedSize = parseInt(currentFilter, 10);
+            return shoesData.filter(shoe => Array.isArray(shoe.sizes) && shoe.sizes.includes(parsedSize));
         }
 
         function renderCatalog() {
@@ -682,47 +650,57 @@
             currentFilteredShoes = getFilteredShoes();
 
             if (currentFilteredShoes.length === 0) {
-                loadMoreWrapper.classList.add('hidden');
-                catalogGrid.innerHTML = '<div class="col-span-full py-16 text-center"><p class="text-zinc-500 text-[14px] font-medium">Chưa có mẫu giày ở mục này. Bạn vui lòng xem size khác nhé!</p></div>';
+                catalogGrid.innerHTML = '<div class="col-span-full py-16 text-center"><p class="text-zinc-500 text-[14px] font-medium">Chưa có sản phẩm ở mục này. Bạn xem size khác nhé!</p></div>';
                 return;
             }
 
-            const itemsToShow = currentFilteredShoes.slice(0, visibleCount);
-            const fragment = document.createDocumentFragment();
-
-            itemsToShow.forEach((shoe, index) => {
+            currentFilteredShoes.forEach((shoe, index) => {
                 const card = document.createElement('div');
                 card.className = 'product-card cursor-pointer flex flex-col group animate-fade-up relative';
-                card.style.animationDelay = `${Math.min(index, 12) * 0.03}s`;
+                card.style.animationDelay = `${Math.min(index * 0.03, 0.35)}s`;
 
-                const optimizedUrl = getOptimizedImg(shoe.imageUrl, 600, 80);
+                const optimizedUrl = getOptimizedImg(shoe.imageUrl, 600, 80, true);
                 const selected = isInConsultCart(shoe.id);
 
                 card.innerHTML = `
                     <div class="relative overflow-hidden aspect-square flex items-center justify-center bg-[#F4F4F5]">
                         <div class="skeleton-shimmer"></div>
-                        <img src="${optimizedUrl}" alt="Giày Tiệm" decoding="async" loading="lazy" class="w-full h-full object-cover relative z-10 transition-transform duration-500 group-hover:scale-105 opacity-0">
+                        <img
+                            src="${optimizedUrl}"
+                            alt="Giày Tiệm"
+                            class="w-full h-full object-cover relative z-10 transition-transform duration-500 group-hover:scale-105 opacity-0"
+                            loading="lazy"
+                            decoding="async"
+                        >
                         <button
                             type="button"
                             data-cart-toggle="${shoe.id}"
-                            aria-label="${selected ? 'Bỏ khỏi giỏ tư vấn' : 'Thêm vào giỏ tư vấn'}"
-                            title="${selected ? 'Đã chọn vào giỏ tư vấn' : 'Thêm vào giỏ tư vấn'}"
-                            class="card-cart-btn absolute bottom-2.5 right-2.5 z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg ring-2 ring-white active:scale-90 ${selected ? 'bg-emerald-500 text-white' : 'bg-zinc-900/85 hover:bg-zinc-900 text-white'}"
+                            class="card-cart-btn absolute top-2 right-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 shadow-md ring-[1.5px] ring-white/95 active:scale-90 ${selected ? 'bg-emerald-500 text-white' : 'bg-zinc-900/75 hover:bg-zinc-900 text-white'}"
+                            aria-label="Thêm vào giỏ tư vấn"
                         >
                             ${selected
-                                ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>'
-                                : '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>'
+                                ? '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 13l4 4L19 7"></path></svg>'
+                                : '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M12 4v16m8-8H4"></path></svg>'
                             }
                         </button>
                     </div>
                 `;
 
                 const imgEl = card.querySelector('img');
-                imgEl.addEventListener('load', () => {
+                const revealImg = () => {
                     imgEl.classList.remove('opacity-0');
                     const shimmer = card.querySelector('.skeleton-shimmer');
                     if (shimmer) shimmer.remove();
-                });
+                };
+                if (imgEl.complete && imgEl.naturalWidth > 0) {
+                    revealImg();
+                } else {
+                    imgEl.addEventListener('load', revealImg, { once: true });
+                    imgEl.addEventListener('error', () => {
+                        imgEl.src = 'https://placehold.co/600x600/F4F4F5/A1A1AA?text=Loi+anh';
+                        revealImg();
+                    }, { once: true });
+                }
 
                 const cartBtn = card.querySelector('.card-cart-btn');
                 cartBtn.addEventListener('click', (e) => {
@@ -734,181 +712,32 @@
                     openProductModal(index);
                 });
 
-                fragment.appendChild(card);
+                catalogGrid.appendChild(card);
             });
-
-            catalogGrid.appendChild(fragment);
-
-            // Ẩn/hiện nút Xem thêm
-            if (currentFilteredShoes.length > visibleCount) {
-                loadMoreWrapper.classList.remove('hidden');
-            } else {
-                loadMoreWrapper.classList.add('hidden');
-            }
         }
 
-        loadMoreBtn.addEventListener('click', () => {
-            visibleCount += PAGE_SIZE;
-            renderCatalog();
-        });
-
         // ============================================================
-        // GIỎ TƯ VẤN (THANH NỔI GÓC PHẢI & MODAL DANH SÁCH)
+        // GIỎ TƯ VẤN (MỞ TRỰC TIẾP CỬA SỔ ẢNH LỚN TỪ ICON GÓC DƯỚI)
         // ============================================================
         function syncCardButtonsState() {
             document.querySelectorAll('.card-cart-btn').forEach(btn => {
                 const id = btn.dataset.cartToggle;
                 const selected = isInConsultCart(id);
-                btn.className = `card-cart-btn absolute bottom-2.5 right-2.5 z-20 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200 shadow-lg ring-2 ring-white active:scale-90 ${selected ? 'bg-emerald-500 text-white' : 'bg-zinc-900/85 hover:bg-zinc-900 text-white'}`;
+                btn.className = `card-cart-btn absolute top-2 right-2 z-20 w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-all duration-200 shadow-md ring-[1.5px] ring-white/95 active:scale-90 ${selected ? 'bg-emerald-500 text-white' : 'bg-zinc-900/75 hover:bg-zinc-900 text-white'}`;
                 btn.innerHTML = selected
-                    ? '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>'
-                    : '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>';
+                    ? '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M5 13l4 4L19 7"></path></svg>'
+                    : '<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" d="M12 4v16m8-8H4"></path></svg>';
             });
         }
 
-        function updateConsultCartUI() {
-            const count = consultCart.length;
-
-            // Badge trên Header
-            headerCartCount.textContent = count;
-            headerCartCount.classList.toggle('hidden', count === 0);
-
-            // Badge & ảnh thu nhỏ trên Thanh Giỏ tư vấn nổi
-            consultBarCount.textContent = count;
-            consultModalCount.textContent = count;
-
-            if (count > 0) {
-                const lastItem = consultCart[consultCart.length - 1];
-                consultBarThumb.src = getOptimizedImg(lastItem.imageUrl, 160, 75);
-                consultBarThumb.classList.remove('hidden');
-                consultBarIcon.classList.add('hidden');
-                consultBarCount.className = 'absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-zinc-900 text-amber-200 text-[10px] font-bold flex items-center justify-center ring-2 ring-white transition-all shadow-sm';
-                consultBarHint.textContent = `Đã chọn ${count} mẫu — Bấm ảnh để xem`;
-            } else {
-                consultBarThumb.src = '';
-                consultBarThumb.classList.add('hidden');
-                consultBarIcon.classList.remove('hidden');
-                consultBarCount.className = 'absolute -top-1.5 -right-1.5 min-w-[20px] h-[20px] px-1 rounded-full bg-zinc-300 text-zinc-700 text-[10px] font-bold flex items-center justify-center ring-2 ring-white transition-all';
-                consultBarHint.textContent = 'Bấm dấu + trên ảnh để chọn';
-            }
-
-            if (!consultModal.classList.contains('hidden')) {
-                renderConsultModalList();
-            }
-        }
-
-        function toggleConsultCart(shoe) {
-            if (!shoe || !shoe.id) return;
-            const existingIdx = consultCart.findIndex(item => item.id === shoe.id);
-            if (existingIdx >= 0) {
-                consultCart.splice(existingIdx, 1);
-                showToast('Đã bỏ khỏi giỏ tư vấn');
-            } else {
-                if (consultCart.length >= 10) {
-                    showToast('Giỏ tư vấn tối đa 10 mẫu mỗi lần gửi nhé!');
-                    return;
-                }
-                consultCart.push({
-                    id: shoe.id,
-                    imageUrl: shoe.imageUrl,
-                    sizes: shoe.sizes || []
-                });
-                showToast('Đã thêm vào giỏ tư vấn');
-            }
-            saveConsultCart();
-            updateConsultCartUI();
-            syncCardButtonsState();
-            updateModalCartButton();
-        }
-
-        function renderConsultModalList() {
-            consultModalList.innerHTML = '';
-            if (consultCart.length === 0) {
-                consultModalList.innerHTML = `
-                    <div class="col-span-2 py-10 text-center">
-                        <p class="text-zinc-500 text-[13.5px] font-medium">Chưa có mẫu nào trong giỏ tư vấn.</p>
-                        <p class="text-zinc-400 text-[12px] mt-1">Bấm dấu + ở góc dưới ảnh giày để thêm nhé!</p>
-                    </div>
-                `;
-                return;
-            }
-
-            consultCart.forEach((item) => {
-                const box = document.createElement('div');
-                box.className = 'relative aspect-square rounded-2xl overflow-hidden bg-zinc-100 border border-zinc-200/80 shadow-sm group';
-                box.innerHTML = `
-                    <img src="${getOptimizedImg(item.imageUrl, 400, 82)}" alt="Mẫu đã chọn" class="w-full h-full object-cover">
-                    <button type="button" data-remove-id="${item.id}" aria-label="Xóa mẫu này" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/60 hover:bg-red-500 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-90">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                    </button>
-                `;
-
-                box.querySelector('button').addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    consultCart = consultCart.filter(x => x.id !== item.id);
-                    saveConsultCart();
-                    updateConsultCartUI();
-                    syncCardButtonsState();
-                    updateModalCartButton();
-                });
-
-                consultModalList.appendChild(box);
-            });
-        }
-
-        function openConsultModal() {
-            consultModalStatus.classList.add('hidden');
-            renderConsultModalList();
-            consultModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeConsultModal() {
-            consultModal.classList.add('hidden');
-            if (productModal.classList.contains('hidden')) {
-                document.body.style.overflow = '';
-            }
-        }
-
-        openConsultModalBtn.addEventListener('click', openConsultModal);
-        headerCartBtn.addEventListener('click', openConsultModal);
-        closeConsultModalBtn.addEventListener('click', closeConsultModal);
-        consultModal.addEventListener('click', (e) => {
-            if (e.target === consultModal) closeConsultModal();
-        });
-
-        clearConsultCartBtn.addEventListener('click', () => {
-            if (consultCart.length === 0) return;
-            consultCart = [];
-            saveConsultCart();
-            updateConsultCartUI();
-            syncCardButtonsState();
-            updateModalCartButton();
-            showToast('Đã xóa tất cả mẫu trong giỏ tư vấn');
-        });
-
-        // ============================================================
-        // MODAL XEM CHI TIẾT & VUỐT CHUYỂN ẢNH (NEXT / PREV)
-        // ============================================================
-        function preloadNeighborImages(index) {
-            const total = currentFilteredShoes.length;
-            if (total <= 1) return;
-            const nextIdx = (index + 1) % total;
-            const prevIdx = (index - 1 + total) % total;
-            [nextIdx, prevIdx].forEach(i => {
-                const img = new Image();
-                img.src = getOptimizedImg(currentFilteredShoes[i].imageUrl, 1000, 88);
-            });
-        }
-
-        function updateModalCartButton() {
+        function syncModalCartButton() {
             if (!currentSelectedShoe) return;
             const selected = isInConsultCart(currentSelectedShoe.id);
             if (selected) {
                 modalToggleCartBtn.className = 'flex-1 flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 px-3 rounded-xl text-[13px] border border-emerald-400/50 transition active:scale-[0.98]';
                 modalToggleCartBtn.innerHTML = `
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                    <span>Đã có trong giỏ tư vấn</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 13l4 4L19 7"></path></svg>
+                    <span>Đã thêm vào giỏ tư vấn</span>
                 `;
             } else {
                 modalToggleCartBtn.className = 'flex-1 flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-medium py-2.5 px-3 rounded-xl text-[13px] border border-white/15 transition active:scale-[0.98]';
@@ -919,78 +748,194 @@
             }
         }
 
-        function renderModalShoe(index) {
-            const total = currentFilteredShoes.length;
-            if (total === 0 || index < 0 || index >= total) return;
+        function updateConsultCartUI() {
+            const count = consultCart.length;
 
-            currentModalIndex = index;
-            currentSelectedShoe = currentFilteredShoes[index];
+            headerCartCount.textContent = count;
+            headerCartCount.classList.toggle('hidden', count === 0);
+
+            consultToggleCount.textContent = count;
+            consultModalCount.textContent = count;
+
+            if (count > 0) {
+                const lastItem = consultCart[consultCart.length - 1];
+                const thumbUrl = getOptimizedImg(lastItem.imageUrl, 160, 75);
+
+                consultToggleThumb.src = thumbUrl;
+                consultToggleThumb.classList.remove('hidden');
+                consultToggleIcon.classList.add('hidden');
+                consultToggleCount.className = 'absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-zinc-900 text-amber-200 text-[10px] font-bold flex items-center justify-center ring-2 ring-white transition-all shadow-sm';
+                consultToggleSub.textContent = `${count} mẫu · Nhấp vào đây`;
+            } else {
+                consultToggleThumb.src = '';
+                consultToggleThumb.classList.add('hidden');
+                consultToggleIcon.classList.remove('hidden');
+                consultToggleCount.className = 'absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-zinc-200 text-zinc-700 text-[10px] font-bold flex items-center justify-center ring-2 ring-white transition-all';
+                consultToggleSub.textContent = 'Nhấp vào đây';
+            }
+
+            syncCardButtonsState();
+            syncModalCartButton();
+
+            if (!consultModal.classList.contains('hidden')) {
+                renderConsultModalList();
+            }
+        }
+
+        function toggleConsultCart(shoe) {
+            if (!shoe || !shoe.id) return;
+            const idx = consultCart.findIndex(item => item.id === shoe.id);
+            if (idx >= 0) {
+                consultCart.splice(idx, 1);
+            } else {
+                if (consultCart.length >= 10) {
+                    showToast('Giỏ tư vấn tối đa 10 mẫu mỗi lần gửi.');
+                    return;
+                }
+                consultCart.push({
+                    id: shoe.id,
+                    imageUrl: shoe.imageUrl,
+                    sizes: shoe.sizes || []
+                });
+            }
+            saveConsultCart();
+            updateConsultCartUI();
+        }
+
+        function renderConsultModalList() {
+            consultModalList.innerHTML = '';
+            if (consultCart.length === 0) {
+                consultModalList.innerHTML = `
+                    <div class="col-span-2 py-12 text-center">
+                        <p class="text-zinc-400 text-[13.5px] font-medium">Chưa có mẫu nào trong giỏ tư vấn.</p>
+                        <p class="text-zinc-400 text-[12px] mt-1">Bấm dấu + ở góc trên ảnh giày để thêm mẫu.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const isSingleItem = consultCart.length === 1;
+
+            consultCart.forEach(item => {
+                const tile = document.createElement('div');
+                // Nếu chỉ chọn 1 mẫu thì hiển thị ảnh lớn chính giữa để dễ xem chi tiết
+                tile.className = isSingleItem
+                    ? 'relative col-span-2 w-full max-w-[340px] mx-auto aspect-square rounded-2xl overflow-hidden bg-white border border-zinc-200 group shadow-sm'
+                    : 'relative aspect-square rounded-2xl overflow-hidden bg-white border border-zinc-200 group shadow-sm';
+                tile.innerHTML = `
+                    <img src="${getOptimizedImg(item.imageUrl, 600, 85)}" alt="Mẫu đã chọn" class="w-full h-full object-contain">
+                    <button type="button" data-remove-id="${item.id}" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/65 hover:bg-red-500 text-white flex items-center justify-center transition shadow-md" aria-label="Xóa mẫu này">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                `;
+                tile.querySelector('button').addEventListener('click', () => {
+                    consultCart = consultCart.filter(x => x.id !== item.id);
+                    saveConsultCart();
+                    updateConsultCartUI();
+                });
+                consultModalList.appendChild(tile);
+            });
+        }
+
+        function openConsultModal() {
+            setStatusMessage(consultModalStatus, '');
+            renderConsultModalList();
+            consultModal.classList.remove('hidden');
+        }
+
+        function closeConsultModal() {
+            consultModal.classList.add('hidden');
+        }
+
+        headerCartBtn.addEventListener('click', openConsultModal);
+        consultToggleBtn.addEventListener('click', openConsultModal);
+        closeConsultModalBtn.addEventListener('click', closeConsultModal);
+        consultModal.addEventListener('click', (e) => {
+            if (e.target === consultModal) closeConsultModal();
+        });
+
+        clearConsultCartBtn.addEventListener('click', () => {
+            consultCart = [];
+            saveConsultCart();
+            updateConsultCartUI();
+        });
+
+        // ============================================================
+        // MODAL XEM CHI TIẾT & VUỐT CHUYỂN ẢNH (NEXT / PREV)
+        // ============================================================
+        function preloadNeighborImages(index) {
+            [-1, 1].forEach(offset => {
+                const neighbor = currentFilteredShoes[index + offset];
+                if (neighbor && neighbor.imageUrl) {
+                    const img = new Image();
+                    img.src = getOptimizedImg(neighbor.imageUrl, 1000, 88);
+                }
+            });
+        }
+
+        function showModalShoeAt(index) {
+            if (!currentFilteredShoes.length) return;
+            const total = currentFilteredShoes.length;
+            currentModalIndex = ((index % total) + total) % total;
+            currentSelectedShoe = currentFilteredShoes[currentModalIndex];
 
             modalImg.classList.add('opacity-40');
             modalImg.src = getOptimizedImg(currentSelectedShoe.imageUrl, 1000, 90);
             modalImg.onload = () => modalImg.classList.remove('opacity-40');
+            modalImg.onerror = () => modalImg.classList.remove('opacity-40');
 
-            modalCounter.textContent = `${index + 1} / ${total}`;
+            modalCounter.textContent = `${currentModalIndex + 1} / ${total}`;
             modalCounter.classList.toggle('hidden', total <= 1);
             modalPrevBtn.classList.toggle('hidden', total <= 1);
             modalNextBtn.classList.toggle('hidden', total <= 1);
 
-            zaloOrderStatus.classList.add('hidden');
-            updateModalCartButton();
-            preloadNeighborImages(index);
+            setStatusMessage(zaloOrderStatus, '');
+            syncModalCartButton();
+            preloadNeighborImages(currentModalIndex);
         }
 
         function openProductModal(index) {
-            renderModalShoe(index);
+            showModalShoeAt(index);
             productModal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
         }
 
         function closeProductModal() {
             productModal.classList.add('hidden');
             modalImg.src = '';
             currentSelectedShoe = null;
-            currentModalIndex = -1;
-            if (consultModal.classList.contains('hidden')) {
-                document.body.style.overflow = '';
-            }
-        }
-
-        function navigateModal(direction) {
-            const total = currentFilteredShoes.length;
-            if (total <= 1 || currentModalIndex < 0) return;
-            const nextIndex = (currentModalIndex + direction + total) % total;
-            renderModalShoe(nextIndex);
         }
 
         closeModalBtn.addEventListener('click', closeProductModal);
         productModal.addEventListener('click', (e) => {
             if (e.target === productModal) closeProductModal();
         });
+
         modalPrevBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            navigateModal(-1);
+            showModalShoeAt(currentModalIndex - 1);
         });
+
         modalNextBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            navigateModal(1);
+            showModalShoeAt(currentModalIndex + 1);
         });
+
         modalToggleCartBtn.addEventListener('click', () => {
             if (currentSelectedShoe) toggleConsultCart(currentSelectedShoe);
         });
 
-        // Hỗ trợ phím mũi tên và ESC trên máy tính
-        document.addEventListener('keydown', (e) => {
+        // Hỗ trợ phím mũi tên & ESC
+        window.addEventListener('keydown', (e) => {
             if (!productModal.classList.contains('hidden')) {
-                if (e.key === 'ArrowRight') navigateModal(1);
-                else if (e.key === 'ArrowLeft') navigateModal(-1);
-                else if (e.key === 'Escape') closeProductModal();
+                if (e.key === 'Escape') closeProductModal();
+                else if (e.key === 'ArrowLeft') showModalShoeAt(currentModalIndex - 1);
+                else if (e.key === 'ArrowRight') showModalShoeAt(currentModalIndex + 1);
             } else if (!consultModal.classList.contains('hidden') && e.key === 'Escape') {
                 closeConsultModal();
             }
         });
 
-        // Hỗ trợ vuốt ngang trên màn hình điện thoại
+        // Hỗ trợ vuốt ngang trên màn hình cảm ứng
         let touchStartX = 0;
         let touchStartY = 0;
         modalSwipeArea.addEventListener('touchstart', (e) => {
@@ -1000,41 +945,40 @@
         }, { passive: true });
 
         modalSwipeArea.addEventListener('touchend', (e) => {
-            if (e.changedTouches.length !== 1) return;
+            if (!e.changedTouches.length) return;
             const dx = e.changedTouches[0].clientX - touchStartX;
             const dy = e.changedTouches[0].clientY - touchStartY;
             if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-                navigateModal(dx < 0 ? 1 : -1);
+                if (dx < 0) showModalShoeAt(currentModalIndex + 1);
+                else showModalShoeAt(currentModalIndex - 1);
             }
         }, { passive: true });
 
         // ============================================================
-        // GỬI ẢNH + SỐ ZALO KHÁCH VỀ TELEGRAM BOT
+        // GỬI ẢNH + SỐ ZALO + LINK NHẮN ZALO VỀ TELEGRAM
         // ============================================================
-        async function callTelegramApi(method, payload) {
+        async function callTelegram(method, payload) {
             const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
-            return await res.json();
+            const data = await res.json();
+            if (!data.ok) {
+                throw new Error(data.description || 'Lỗi kết nối Telegram');
+            }
+            return data.result;
         }
 
-        async function resolveTelegramChatId() {
-            try {
-                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates`);
-                const data = await res.json();
-                if (data.ok && Array.isArray(data.result) && data.result.length > 0) {
-                    for (let i = data.result.length - 1; i >= 0; i--) {
-                        const upd = data.result[i];
-                        const chat = upd.message?.chat || upd.callback_query?.message?.chat || upd.my_chat_member?.chat;
-                        if (chat && chat.id) {
-                            return String(chat.id);
-                        }
-                    }
+        async function discoverActiveChatId() {
+            const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates?limit=20`);
+            const data = await res.json();
+            if (data.ok && Array.isArray(data.result)) {
+                for (let i = data.result.length - 1; i >= 0; i--) {
+                    const upd = data.result[i];
+                    const chat = upd.message?.chat || upd.callback_query?.message?.chat;
+                    if (chat && chat.id) return String(chat.id);
                 }
-            } catch (err) {
-                console.warn("Không thể kiểm tra getUpdates:", err);
             }
             return null;
         }
@@ -1043,176 +987,143 @@
             try {
                 const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe`);
                 const data = await res.json();
-                if (data.ok && data.result?.username) return data.result.username;
-            } catch (err) {
-                console.warn("Không lấy được username bot:", err);
+                return data.ok ? data.result?.username : null;
+            } catch {
+                return null;
             }
-            return null;
         }
 
-        async function dispatchTelegramPayload(chatId, items, cleanPhone) {
-            const zaloLink = `https://zalo.me/${cleanPhone}`;
-            const captionText = `Zalo: ${cleanPhone}`;
-
+        async function dispatchTelegramOrder(chatId, phone, items) {
+            const zaloLink = `https://zalo.me/${phone}`;
+            const textLine = `Zalo: ${phone}`;
             const replyMarkup = {
-                inline_keyboard: [[
-                    { text: `💬 Nhắn Zalo`, url: zaloLink }
-                ]]
+                inline_keyboard: [[{ text: `💬 Nhắn Zalo ${phone}`, url: zaloLink }]]
             };
 
             if (items.length === 1) {
-                return await callTelegramApi('sendPhoto', {
+                await callTelegram('sendPhoto', {
                     chat_id: chatId,
-                    photo: items[0].imageUrl,
-                    caption: captionText,
+                    photo: getOptimizedImg(items[0].imageUrl, 1000, 88),
+                    caption: textLine,
+                    reply_markup: replyMarkup
+                });
+            } else {
+                // Gửi chùm ảnh trước (không lặp dòng Zalo trên ảnh)
+                const media = items.slice(0, 10).map(item => ({
+                    type: 'photo',
+                    media: getOptimizedImg(item.imageUrl, 1000, 85)
+                }));
+                await callTelegram('sendMediaGroup', {
+                    chat_id: chatId,
+                    media
+                });
+                // Gửi 1 dòng số Zalo + nút bấm nhắn Zalo
+                await callTelegram('sendMessage', {
+                    chat_id: chatId,
+                    text: textLine,
                     reply_markup: replyMarkup
                 });
             }
-
-            // Gửi nhiều ảnh bằng sendMediaGroup, sau đó gửi nút bấm mở thẳng Zalo khách
-            // Gửi nhiều ảnh bằng sendMediaGroup (không gắn caption để tránh lặp số Zalo 2 lần)
-            const media = items.slice(0, 10).map((item) => ({
-                type: 'photo',
-                media: item.imageUrl
-            }));
-
-            const groupRes = await callTelegramApi('sendMediaGroup', {
-                chat_id: chatId,
-                media
-            });
-            if (!groupRes.ok) return groupRes;
-
-            return await callTelegramApi('sendMessage', {
-                chat_id: chatId,
-                text: `Zalo: ${cleanPhone}`,
-                reply_markup: replyMarkup
-            });
         }
 
-        async function sendConsultationToTelegram({ items, phoneInput, submitBtn, statusEl, darkBg }) {
-            const rawPhone = phoneInput.value.trim();
-            const cleanPhone = rawPhone.replace(/\D/g, '');
-
-            if (!items || items.length === 0) {
-                showStatusMessage(statusEl, 'Bạn hãy bấm dấu + chọn ít nhất 1 đôi giày nhé!', 'error', darkBg);
+        async function handleSubmitZaloOrder({ phoneInput, submitBtn, statusEl, items, resetCartOnSuccess }) {
+            const phone = normalizePhone(phoneInput.value);
+            if (!validateVietnamPhone(phone)) {
+                setStatusMessage(statusEl, 'Vui lòng nhập đúng số Zalo (10 số, bắt đầu bằng 0).', true);
+                phoneInput.focus();
                 return;
             }
-
-            if (!/^0\d{9,10}$/.test(cleanPhone)) {
-                showStatusMessage(statusEl, 'Vui lòng nhập số Zalo hợp lệ (10–11 số, bắt đầu bằng 0).', 'error', darkBg);
-                phoneInput.focus();
+            if (!items || items.length === 0) {
+                setStatusMessage(statusEl, 'Vui lòng bấm dấu + trên ảnh giày để chọn mẫu trước.', true);
                 return;
             }
 
             const now = Date.now();
             if (now - lastTelegramSendAt < SEND_COOLDOWN_MS) {
-                const remain = Math.ceil((SEND_COOLDOWN_MS - (now - lastTelegramSendAt)) / 1000);
-                showStatusMessage(statusEl, `Vui lòng chờ ${remain} giây trước khi gửi tiếp nhé.`, 'info', darkBg);
+                const waitSec = Math.ceil((SEND_COOLDOWN_MS - (now - lastTelegramSendAt)) / 1000);
+                setStatusMessage(statusEl, `Vui lòng đợi ${waitSec} giây trước khi gửi tiếp.`, true);
                 return;
             }
 
-            const originalBtnText = submitBtn.textContent;
+            const originalText = submitBtn.textContent;
             submitBtn.disabled = true;
             submitBtn.textContent = 'Đang gửi...';
-            statusEl.classList.add('hidden');
+            setStatusMessage(statusEl, '');
 
             try {
-                let result = await dispatchTelegramPayload(TELEGRAM_CHAT_ID, items, cleanPhone);
-
-                // Nếu báo chat not found -> tự tìm chat_id hợp lệ từ getUpdates
-                if (!result.ok && String(result.description || '').toLowerCase().includes('chat not found')) {
-                    const fallbackChatId = await resolveTelegramChatId();
-                    if (fallbackChatId && fallbackChatId !== TELEGRAM_CHAT_ID) {
-                        TELEGRAM_CHAT_ID = fallbackChatId;
-                        result = await dispatchTelegramPayload(TELEGRAM_CHAT_ID, items, cleanPhone);
-                    }
-                }
-
-                if (!result.ok) {
-                    if (String(result.description || '').toLowerCase().includes('chat not found')) {
-                        const botUsername = await getBotUsername();
-                        if (botUsername) {
-                            showStatusMessage(
-                                statusEl,
-                                `Chủ tiệm cần bấm <a href="https://t.me/${botUsername}" target="_blank" rel="noopener noreferrer" class="underline font-bold">Mở Bot @${botUsername} → Start</a> 1 lần để nhận tin.`,
-                                'error',
-                                darkBg,
-                                true
-                            );
+                try {
+                    await dispatchTelegramOrder(TELEGRAM_CHAT_ID, phone, items);
+                } catch (firstErr) {
+                    if (String(firstErr.message || '').toLowerCase().includes('chat not found')) {
+                        const detectedId = await discoverActiveChatId();
+                        if (detectedId && detectedId !== TELEGRAM_CHAT_ID) {
+                            TELEGRAM_CHAT_ID = detectedId;
+                            await dispatchTelegramOrder(TELEGRAM_CHAT_ID, phone, items);
+                        } else {
+                            const botUser = await getBotUsername();
+                            const hint = botUser
+                                ? `Chủ shop cần mở <a href="https://t.me/${botUser}" target="_blank" class="underline font-bold">@${botUser}</a> và bấm <b>Start</b> 1 lần để kích hoạt nhận tin.`
+                                : 'Chủ shop cần mở Bot Telegram và bấm Start 1 lần để kích hoạt.';
+                            setStatusMessage(statusEl, hint, true, true);
                             return;
                         }
+                    } else {
+                        throw firstErr;
                     }
-                    throw new Error(result.description || 'Không thể gửi tin nhắn Telegram');
                 }
 
                 lastTelegramSendAt = Date.now();
-
-                // Xóa trắng ô nhập & reset hoàn toàn giỏ hàng tư vấn
-                customerZaloInput.value = '';
-                consultBarPhone.value = '';
                 consultModalPhone.value = '';
-                zaloOrderStatus.classList.add('hidden');
-                consultBarStatus.classList.add('hidden');
-                consultModalStatus.classList.add('hidden');
+                customerZaloInput.value = '';
+                setStatusMessage(consultModalStatus, '');
+                setStatusMessage(zaloOrderStatus, '');
 
-                consultCart = [];
-                saveConsultCart();
-                updateConsultCartUI();
-                syncCardButtonsState();
-                updateModalCartButton();
+                if (resetCartOnSuccess) {
+                    consultCart = [];
+                    saveConsultCart();
+                    updateConsultCartUI();
+                }
 
-                // Đóng modal giỏ tư vấn nếu đang mở và hiển thị đúng 1 thông báo gọn gàng
                 if (!consultModal.classList.contains('hidden')) {
                     closeConsultModal();
                 }
                 showToast('Đã gửi thành công! Tiệm sẽ nhắn Zalo tư vấn cho bạn ngay.', 4000);
             } catch (err) {
-                console.error("Lỗi gửi Telegram:", err);
-                showStatusMessage(statusEl, 'Gửi chưa thành công, bạn vui lòng thử lại hoặc nhắn Zalo trực tiếp nhé!', 'error', darkBg);
+                console.error('Lỗi gửi Telegram:', err);
+                setStatusMessage(statusEl, 'Gửi chưa thành công, vui lòng thử lại hoặc nhắn Zalo trực tiếp.', true);
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.textContent = originalBtnText;
+                submitBtn.textContent = originalText;
             }
         }
-
-        // Gửi từ Modal xem chi tiết 1 đôi giày
-        zaloOrderForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            sendConsultationToTelegram({
-                items: currentSelectedShoe ? [currentSelectedShoe] : [],
-                phoneInput: customerZaloInput,
-                submitBtn: submitZaloBtn,
-                statusEl: zaloOrderStatus,
-                darkBg: true
-            });
-        });
-
-        // Gửi từ Thanh Giỏ tư vấn nổi phía dưới
-        consultBarForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            sendConsultationToTelegram({
-                items: consultCart,
-                phoneInput: consultBarPhone,
-                submitBtn: consultBarSubmit,
-                statusEl: consultBarStatus,
-                darkBg: false
-            });
-        });
 
         // Gửi từ Modal Danh sách Giỏ tư vấn
         consultModalForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            sendConsultationToTelegram({
-                items: consultCart,
+            handleSubmitZaloOrder({
                 phoneInput: consultModalPhone,
                 submitBtn: consultModalSubmit,
                 statusEl: consultModalStatus,
-                darkBg: false
+                items: consultCart,
+                resetCartOnSuccess: true
+            });
+        });
+
+        // Gửi trực tiếp 1 mẫu từ Modal Xem Chi Tiết
+        zaloOrderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!currentSelectedShoe) return;
+            handleSubmitZaloOrder({
+                phoneInput: customerZaloInput,
+                submitBtn: submitZaloBtn,
+                statusEl: zaloOrderStatus,
+                items: [currentSelectedShoe],
+                resetCartOnSuccess: false
             });
         });
 
         // ============================================================
-        // LẮNG NGHE DỮ LIỆU FIREBASE REALTIME
+        // ĐỒNG BỘ DỮ LIỆU THỜI GIAN THỰC TỪ FIRESTORE
         // ============================================================
         function fetchAnnouncement() {
             try {
@@ -1265,7 +1176,6 @@
                             <svg class="w-12 h-12 text-zinc-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                             <p class="text-zinc-500 text-[14px] font-medium text-center">Kết nối mạng không ổn định.<br>Vui lòng thử lại.</p>
                             <button onclick="window.location.reload()" class="mt-2 px-6 py-2.5 bg-zinc-900 text-white rounded-full text-sm font-semibold hover:bg-zinc-800 transition shadow-md flex items-center gap-2">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                                 Tải lại trang
                             </button>
                         </div>
@@ -1277,7 +1187,7 @@
         }
 
         // Khởi chạy ứng dụng
-        initSizeTags();
+        renderTagButtons();
         updateConsultCartUI();
         fetchAnnouncement();
         fetchShoes();
