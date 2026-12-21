@@ -327,79 +327,84 @@
     </div>
 
     <!-- Modal Xem Chi Tiết Sản Phẩm -->
-    <div id="product-modal" class="fixed inset-0 z-[60] hidden bg-black/85 backdrop-blur-lg flex flex-col items-center justify-center p-4 overflow-y-auto transition-opacity">
-        <button id="close-modal" class="fixed top-4 right-4 text-white/70 hover:text-white z-20 transition-transform hover:scale-110 duration-300 bg-white/15 p-2.5 rounded-full" aria-label="Đóng">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
-
-        <div class="relative max-w-md w-full animate-fade-up flex flex-col items-center my-auto py-4">
-            <!-- Thanh thông tin trên cùng -->
-            <div class="flex items-center justify-center gap-2 mb-3">
-                <span class="bg-white/20 text-white backdrop-blur px-4 py-1.5 rounded-full text-xs font-medium tracking-wide">
+    <div id="product-modal" class="fixed inset-0 z-[60] hidden bg-black/80 backdrop-blur-md flex flex-col items-center justify-center p-3.5 sm:p-4 overflow-y-auto transition-opacity">
+        <div class="relative max-w-md w-full animate-fade-up flex flex-col gap-2.5 my-auto">
+            <!-- Thanh tiêu đề trên cùng gọn 1 hàng -->
+            <div class="flex items-center justify-between gap-2 px-0.5">
+                <span class="bg-white/15 text-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full text-[12px] font-medium tracking-wide border border-white/10">
                     📸 Chụp màn hình gửi cho shop
                 </span>
-                <span id="modal-counter" class="bg-white/15 text-white/90 backdrop-blur px-2.5 py-1.5 rounded-full text-[11px] font-semibold hidden">
-                    1 / 1
-                </span>
-            </div>
-
-            <!-- Khung ảnh sản phẩm có nút chuyển Next/Prev và hỗ trợ vuốt ngang -->
-            <div id="modal-swipe-area" class="relative w-full bg-white rounded-3xl p-2 shadow-2xl mb-3 select-none">
-                <button id="modal-prev-btn" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95" aria-label="Mẫu trước">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
-                </button>
-
-                <img id="modal-img" src="" alt="Giày Tiệm" class="w-full h-auto max-h-[46vh] object-contain rounded-2xl mx-auto transition-opacity duration-200">
-
-                <button id="modal-next-btn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/45 hover:bg-black/70 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95" aria-label="Mẫu tiếp theo">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path></svg>
-                </button>
-            </div>
-
-            <!-- Hàng nút thao tác nhanh: Thêm vào giỏ tư vấn -->
-            <div class="flex gap-2.5 w-full mb-3">
-                <button id="modal-toggle-cart-btn" type="button" class="flex-1 flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-medium py-2.5 px-3 rounded-xl text-[13px] border border-white/15 transition active:scale-[0.98]">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                    <span>Thêm vào giỏ tư vấn</span>
-                </button>
-            </div>
-
-            <!-- Form để lại Zalo chốt đơn -> gửi ảnh + link Zalo qua Telegram -->
-            <form id="zalo-order-form" class="w-full bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 mb-3 shadow-lg">
-                <label for="customer-zalo-input" class="block text-white text-[13px] font-medium mb-2 text-center">
-                    Để lại số Zalo — Tiệm gửi ảnh chi tiết & tư vấn ngay
-                </label>
-                <div class="flex gap-2">
-                    <input
-                        id="customer-zalo-input"
-                        type="tel"
-                        inputmode="numeric"
-                        placeholder="Nhập số Zalo"
-                        required
-                        class="flex-1 bg-white text-zinc-900 placeholder:text-zinc-400 text-[14px] font-medium px-3.5 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-blue-400"
-                    >
-                    <button
-                        id="submit-zalo-btn"
-                        type="submit"
-                        class="bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-semibold text-[13px] px-4 py-2.5 rounded-xl transition whitespace-nowrap shadow-sm"
-                    >
-                        Nhận tư vấn
+                <div class="flex items-center gap-1.5">
+                    <span id="modal-counter" class="bg-white/15 text-white/90 backdrop-blur-md px-2.5 py-1.5 rounded-full text-[11px] font-semibold hidden border border-white/10">
+                        1 / 1
+                    </span>
+                    <button id="close-modal" type="button" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center backdrop-blur-md transition active:scale-95 border border-white/10" aria-label="Đóng">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
                     </button>
                 </div>
-                <p id="zalo-order-status" class="hidden text-[12px] font-medium text-center mt-2"></p>
-            </form>
-            
-            <!-- 2 nút liên hệ nhanh -->
-            <div class="flex gap-3 w-full">
-                <a href="https://zalo.me/0378155320" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 bg-[#0071E3] text-white font-medium py-3 px-2 rounded-[12px] hover:bg-blue-600 transition-all text-[14px]">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
-                    Nhắn Zalo
-                </a>
-                
-                <a href="https://www.facebook.com/tiemgiaycuBinhDuong" target="_blank" rel="noopener noreferrer" class="flex-1 flex items-center justify-center gap-2 bg-[#1877F2] text-white font-medium py-3 px-2 rounded-[12px] hover:bg-blue-700 transition-all text-[14px]">
-                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
-                    Facebook
-                </a>
+            </div>
+
+            <!-- Khung ảnh sản phẩm lớn + nút thêm giỏ tư vấn gọn góc trên phải -->
+            <div id="modal-swipe-area" class="relative w-full bg-white rounded-3xl p-2 shadow-2xl select-none overflow-hidden">
+                <button id="modal-toggle-cart-btn" type="button" class="absolute top-3 right-3 z-20 inline-flex items-center gap-1 bg-zinc-900/90 hover:bg-zinc-900 text-white font-semibold py-1.5 px-3 rounded-full text-[12px] shadow-md transition active:scale-95">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v16m8-8H4"></path></svg>
+                    <span>Giỏ tư vấn</span>
+                </button>
+
+                <button id="modal-prev-btn" type="button" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/35 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95" aria-label="Mẫu trước">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+
+                <img id="modal-img" src="" alt="Giày Tiệm" class="w-full h-auto max-h-[50vh] sm:max-h-[54vh] object-contain rounded-2xl mx-auto transition-opacity duration-200">
+
+                <button id="modal-next-btn" type="button" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-black/35 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-sm transition active:scale-95" aria-label="Mẫu tiếp theo">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
+
+            <!-- Khối thao tác hợp nhất (gọn gàng, nút Zalo & Facebook to rõ dễ bấm) -->
+            <div class="w-full bg-white rounded-3xl p-3 shadow-2xl border border-zinc-100">
+                <!-- Ô để lại Zalo tư vấn -->
+                <form id="zalo-order-form">
+                    <div class="flex items-center gap-1.5 bg-zinc-100 p-1 rounded-2xl border border-zinc-200/80 focus-within:border-zinc-900 focus-within:bg-white transition">
+                        <input
+                            id="customer-zalo-input"
+                            type="tel"
+                            inputmode="numeric"
+                            placeholder="Nhập số Zalo"
+                            required
+                            class="flex-1 min-w-0 bg-transparent text-zinc-900 placeholder:text-zinc-400 text-[14px] font-medium px-3 py-2 outline-none"
+                        >
+                        <button
+                            id="submit-zalo-btn"
+                            type="submit"
+                            class="bg-zinc-900 hover:bg-zinc-800 active:scale-[0.98] text-white font-semibold text-[13px] px-4 py-2.5 rounded-xl transition whitespace-nowrap shadow-sm"
+                        >
+                            Gửi tư vấn
+                        </button>
+                    </div>
+                    <p id="zalo-order-status" class="hidden text-[12px] font-medium text-center mt-1.5"></p>
+                </form>
+
+                <!-- Ngăn cách gọn -->
+                <div class="flex items-center gap-2.5 my-2.5">
+                    <div class="h-px bg-zinc-100 flex-1"></div>
+                    <span class="text-[11px] font-medium text-zinc-400">hoặc nhắn trực tiếp</span>
+                    <div class="h-px bg-zinc-100 flex-1"></div>
+                </div>
+
+                <!-- 2 nút Zalo & Facebook rõ ràng, nổi bật -->
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="https://zalo.me/0378155320" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#0068FF] hover:bg-[#0057D9] active:scale-[0.98] text-white font-semibold py-2.5 px-3 rounded-2xl transition-all text-[13.5px] shadow-sm">
+                        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        Nhắn Zalo
+                    </a>
+                    
+                    <a href="https://www.facebook.com/tiemgiaycuBinhDuong" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-[#1877F2] hover:bg-[#1465D1] active:scale-[0.98] text-white font-semibold py-2.5 px-3 rounded-2xl transition-all text-[13.5px] shadow-sm">
+                        <svg class="w-4 h-4 flex-shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12 2.04C6.5 2.04 2 6.53 2 12.06C2 17.06 5.66 21.21 10.44 21.96V14.96H7.9V12.06H10.44V9.85C10.44 7.34 11.93 5.96 14.22 5.96C15.31 5.96 16.45 6.15 16.45 6.15V8.62H15.19C13.95 8.62 13.56 9.39 13.56 10.18V12.06H16.34L15.89 14.96H13.56V21.96A10 10 0 0 0 22 12.06C22 6.53 17.5 2.04 12 2.04Z"/></svg>
+                        Facebook
+                    </a>
+                </div>
             </div>
         </div>
     </div>
@@ -568,13 +573,10 @@
 
         function setStatusMessage(el, message, isError = false, isHtml = false) {
             if (!el) return;
-            const isDarkSurface = el === zaloOrderStatus;
-            const baseClass = isDarkSurface
-                ? 'text-[12px] font-medium text-center mt-2'
+            const baseClass = el === zaloOrderStatus
+                ? 'text-[12px] font-medium text-center mt-1.5'
                 : 'text-[12px] font-medium text-center';
-            const colorClass = isError
-                ? (isDarkSurface ? 'text-red-300' : 'text-red-600')
-                : (isDarkSurface ? 'text-emerald-300' : 'text-emerald-600');
+            const colorClass = isError ? 'text-red-600' : 'text-emerald-600';
             el.className = `${baseClass} ${colorClass}`;
             if (isHtml) {
                 el.innerHTML = message;
@@ -905,11 +907,11 @@
             if (!currentSelectedShoe) return;
             const added = isInConsultCart(currentSelectedShoe.id);
             if (added) {
-                modalToggleCartBtn.className = 'flex-1 flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-2.5 px-3 rounded-xl text-[13px] border border-emerald-400/50 transition active:scale-[0.98]';
-                modalToggleCartBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg><span>Đã thêm vào giỏ tư vấn</span>';
+                modalToggleCartBtn.className = 'absolute top-3 right-3 z-20 inline-flex items-center gap-1 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold py-1.5 px-3 rounded-full text-[12px] shadow-md transition active:scale-95';
+                modalToggleCartBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg><span>Đã chọn</span>';
             } else {
-                modalToggleCartBtn.className = 'flex-1 flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-white font-medium py-2.5 px-3 rounded-xl text-[13px] border border-white/15 transition active:scale-[0.98]';
-                modalToggleCartBtn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg><span>Thêm vào giỏ tư vấn</span>';
+                modalToggleCartBtn.className = 'absolute top-3 right-3 z-20 inline-flex items-center gap-1 bg-zinc-900/90 hover:bg-zinc-900 text-white font-semibold py-1.5 px-3 rounded-full text-[12px] shadow-md transition active:scale-95';
+                modalToggleCartBtn.innerHTML = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M12 4v16m8-8H4"></path></svg><span>Giỏ tư vấn</span>';
             }
         }
 
@@ -981,7 +983,8 @@
             e.stopPropagation();
             navigateModal(1);
         });
-        modalToggleCartBtn.addEventListener('click', () => {
+        modalToggleCartBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
             if (currentSelectedShoe) toggleConsultCart(currentSelectedShoe);
         });
 
